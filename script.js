@@ -80,7 +80,6 @@ const account4 = {
   locale: 'en-US',
 };
 const accounts = [account1, account2, account3, account4];
-console.log(accounts);
 
 /////////////////////////////////////////////////
 // Elements
@@ -148,13 +147,13 @@ const startLogOutTimer = function () {
   const tick = function () {
     const min = String(Math.trunc(time / 60)).padStart(2, 0);
     const sec = String(time % 60).padStart(2, 0);
-    //  in ieach call, print the reamining time to UI
+    // In each call, print the remaining time to UI
     labelTimer.textContent = `${min}: ${sec}`;
 
     // When 0 seconds, stop timer and log out user
     if (time === 0) {
       clearInterval(timer);
-      labelWelcome.textContent = `Log it to get started`;
+      labelWelcome.textContent = `Log in to get started`;
       containerApp.style.opacity = 0;
     }
     // decrease 1s
@@ -168,7 +167,7 @@ const startLogOutTimer = function () {
 
 const displayMovements = function (acc, sort = false) {
   containerMovements.innerHTML = '';
-  // sprting
+  // sorting
   const movs = sort
     ? acc.movements.slice().sort((a, b) => a - b)
     : acc.movements;
@@ -352,12 +351,10 @@ btnClose.addEventListener('click', function (e) {
     const index = accounts.findIndex(
       acc => acc.username === currentAccount.username
     );
-    console.log(index);
-
     // Delete account
     accounts.splice(index, 1);
-    // cahange welcome
-    labelWelcome.textContent = `Log it to get started`;
+    // change welcome
+    labelWelcome.textContent = `Log in to get started`;
 
     // Hide UI
     containerApp.style.opacity = 0;
@@ -377,4 +374,3 @@ btnSort.addEventListener('click', function (e) {
 popup.addEventListener(`click`, function () {
   popupText.classList.toggle(`show`);
 });
-console.log(popup);
